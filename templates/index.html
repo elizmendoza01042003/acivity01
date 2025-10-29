@@ -1,20 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Aplicativo Web</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Greet App</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h2>Ingresa tu nombre:</h2>
-        <form method="POST">
-            <input type="text" name="nombre" placeholder="Escribe tu nombre" required>
-            <button type="submit">Enviar</button>
-        </form>
-
-        {% if mensaje %}
-            <h3>{{ mensaje }}</h3>
-        {% endif %}
-    </div>
+<div class="container">
+  <h1> Personal Greeting App</h1>
+  <input type="text" id="nameInput" placeholder="Enter your name" />
+  <button onclick="sendName()">Say Hello</button>
+  <p id="result"></p>
+</div>
+<script>
+async function sendName() {
+  const name = document.getElementById("nameInput").value;
+  const response = await fetch("/greet", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name })
+  });
+  const data = await response.json();
+  document.getElementById("result").textContent = data.greeting;
+}
+</script>
 </body>
 </html>

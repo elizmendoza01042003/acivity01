@@ -1,20 +1,7 @@
-# Imagen base con Python
 FROM python:3.11-slim
-
-# Establecer directorio de trabajo
 WORKDIR /app
-
-# Copiar archivos de dependencias
 COPY requirements.txt .
-
-# Instalar dependencias
 RUN pip install --no-cache-dir -r requirements.txt
-
-# Copiar el resto del proyecto
 COPY . .
-
-# Exponer el puerto de Flask
-EXPOSE 5000
-
-# Comando para ejecutar la app
-CMD ["python", "app.py"]
+EXPOSE 8000
+CMD ["gunicorn", "-w", "2", "-b", "0.0.0.0:8000", "app:app"]
